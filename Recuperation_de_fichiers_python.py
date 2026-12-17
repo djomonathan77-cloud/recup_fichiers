@@ -2,17 +2,18 @@ from pathlib import Path
 import sys
 import shutil
 import argparse
-import os
 
 parse = argparse.ArgumentParser(description="La copie de tout fichiers et sous-fichiers Python" )
 
 parse.add_argument("-c" , "--chemin" , help="Le chemin vers le dossier cible" , required=True)
 
-parse.add_argument("-n" , "--niveau" , help="Le niveau de couches pour la recherche des fichiers")
+#parse.add_argument("-n" , "--niveau" , help="Le niveau de couches pour la recherche des fichiers")
 
-parse.add_argument("-f" , "--format" , metavar="format" , help="L'extension des fichiers à copier")
+parse.add_argument("-f" , "--format" , metavar="format" , help="L'extension des fichiers à copier (.py par defaut)" , default=".py" , type = str)
 
 chemin_initial = parse.parse_args().chemin
+
+format_recherche = parse.parse_args().format
 
 def main(chemin_initial: str ) -> str|None:
 
@@ -34,13 +35,13 @@ def main(chemin_initial: str ) -> str|None:
     
     for i in chemin_converti.rglob("*"):
 
-        if i.is_file() and i.suffix.lower() == ".py":
+        if i.is_file() and i.suffix.lower() == format_recherche:
             
             fichiers_python.append(i)
 
     if not fichiers_python:
 
-            print("Pas de fichier python dans ce dossier !")
+            print(f"Pas de fichier du type '{format_recherche}' dans ce dossier !")
 
             return None
 
@@ -83,3 +84,4 @@ def main(chemin_initial: str ) -> str|None:
 if __name__ ==  "__main__" :
 
     main(chemin_initial)
+
